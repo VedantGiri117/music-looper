@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Looper</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="player-container">
+        <audio id="audio"></audio>
+
+        <div class="song-info">
+            <img src="img/cover1.jpg" alt="Album Art" id="cover-art">
+            <h2 id="title">Song Title</h2>
+            <h3 id="artist">Artist Name</h3>
+        </div>
+
+        <div class="progress-container">
+            <input type="range" id="progress-bar" min="0" value="0" step="0.1">
+            <div class="time-stamps">
+                <span id="current-time">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="prev-btn" class="control-btn">
+                <i class="fas fa-backward"></i>
+            </button>
+            <button id="play-btn" class="control-btn play">
+                <i class="fas fa-play"></i>
+            </button>
+            <button id="next-btn" class="control-btn">
+                <i class="fas fa-forward"></i>
+            </button>
+        </div>
+
+        <div class="loop-section">
+            <h4>Create Loop</h4>
+            <div class="loop-inputs">
+                <label for="loop-start">Start (s):</label>
+                <input type="number" id="loop-start" min="0" placeholder="0">
+                <label for="loop-end">End (s):</label>
+                <input type="number" id="loop-end" min="0" placeholder="10">
+            </div>
+            <div class="loop-buttons">
+                <button id="set-loop-btn">Set Loop</button>
+                <button id="clear-loop-btn">Clear Loop</button>
+            </div>
+            <p id="loop-status">Loop is OFF</p>
+        </div>
+    </div>
+
+    <div class="song-list-container">
+        <h3>My Library</h3>
+        <ul id="song-list">
+            </ul>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
